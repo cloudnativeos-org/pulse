@@ -482,8 +482,7 @@ dimensions:
       retained_versions: 2
       retained_versions_note: "versions on disk, counting the running one: the running image and the previous one"
       recovery_environment: "maintenance mode, plus a bootloader wipe entry (read from source)"
-      network_independent_recovery: unknown
-      network_independent_recovery_searched: "2026-12-18: the rollback, reset and troubleshooting pages describe recovery through the API only."
+      network_independent_recovery: partial
       factory_reset: available
       interactive_shell_for_recovery: "none"
     summary: >-
@@ -497,6 +496,10 @@ dimensions:
       a kernel panic before that process starts, or a silent hang, is not
       covered by it. A rollback changes only the operating system, not the
       machine configuration.
+
+      network_independent_recovery is partial: an operator at the console can
+      pick the older entry or the wipe entry in the boot menu with no network.
+      Other repairs need the API, because the node has no shell.
 
       Specific to HeimdallOS: the rollback command drains the pods of the node
       first and shows its progress. talosctl refuses a reset that would break
@@ -524,6 +527,11 @@ dimensions:
         title: "GRUB menu at v1.15.0-heimdall.3"
         retrieved: "2026-12-18"
         quote: "menuentry \"Reset %s installation and return to maintenance mode\""
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, the boot menu"
+        retrieved: "2026-12-18"
+        quote: "This matters after an operator has picked the older entry by hand in the boot menu"
       - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
         type: official-docs
         title: "Upgrades and rollback, one previous version"
