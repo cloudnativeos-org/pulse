@@ -157,6 +157,8 @@ orgs:
   name: Docker, Inc.
 - id: org-alpine-linux-project
   name: Alpine Linux project
+- id: org-heimdallos-project
+  name: HeimdallOS project
 nodes:
 - id: chromium-os
   name: Chromium OS
@@ -2704,6 +2706,47 @@ nodes:
   end_of_life: null
   notes:
   - Created by the merge. Target of the c3OS based-on edge. The kairos-suse-talos file named the id but had no node for it; nothing else was researched.
+- id: heimdallos
+  name: HeimdallOS
+  kind: entry
+  entry: heimdallos
+  first_public: '2026-12-10'
+  first_public_note: first commit of the fork; first prerelease on 2026-12-11, no stable release yet
+  end_of_life: null
+  owners:
+  - org: org-heimdallos-project
+    from: '2026-12-10'
+    to: null
+    how: null
+    who: HeimdallOS project; no foundation, and no legal holder is named
+    evidence: DOCUMENTED
+    sources:
+    - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+      title: HeimdallOS governance
+      publisher: HeimdallOS
+      date: 2026-12-18 (read)
+      quote: The GitHub organization, the repositories, the website, the container registry and any domain names belong to the project, not to a person or a company.
+      quote_check: raw
+  base:
+  - value: Talos Linux, plus the project's own patches
+    from: 2026-12
+  facts:
+  - claim: The fork point is commit 60990b12d8c5 of siderolabs/talos, dated 2026-12-10. It is untagged.
+    evidence: DOCUMENTED
+    sources:
+    - url: https://heimdallos.github.io/docs/project/upstream-sync/
+      title: How HeimdallOS follows Talos Linux
+      publisher: HeimdallOS
+      date: 2026-12-18 (read)
+      quote: The versioned base is commit `60990b12d8c5914b9ae0cdfd45632d81d3342342`.
+      quote_check: raw
+  first_public_sources:
+  - url: https://github.com/HeimdallOS/heimdall/commit/50d9261e3
+    title: First commit of the fork
+    publisher: HeimdallOS/heimdall (git)
+    date: '2026-12-10'
+    quote: 'docs: introduce HeimdallOS as a community fork of Talos Linux (#1)'
+    quote_check: raw
 edges:
 - id: e-cl-based-on-gentoo
   from: coreos-container-linux
@@ -3617,6 +3660,19 @@ edges:
     publisher: siderolabs/talos
     date: '2018-11-15'
     quote: 'refactor: rename project to Talos (#211)'
+- id: e-heimdallos-forked-from-talos
+  from: heimdallos
+  to: talos
+  type: forked-from
+  date: '2026-12-10'
+  evidence: DOCUMENTED
+  sources:
+  - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+    title: HeimdallOS README
+    publisher: HeimdallOS
+    date: 2026-12-18 (read)
+    quote: HeimdallOS is a free, community-governed fork of [Talos Linux](https://github.com/siderolabs/talos)
+    quote_check: raw
 negative_checks:
 - claim: Bottlerocket cites CoreOS Container Linux as an influence
   result: No source found

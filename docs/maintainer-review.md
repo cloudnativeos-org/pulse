@@ -78,6 +78,10 @@ one author.
 
 - **Flatcar.** The LTS channel state against the published LTS policy, and the
   current status of the shim-review submission.
+- **HeimdallOS.** Whether an image has booted with Secure Boot on, and who
+  legally holds the name and the registry account. Also whether the how-to page
+  on in-cluster discovery is out of date: it says the feature has not shipped in
+  the second prerelease, and the code is in that tag.
 - **Azure Container Linux.** Whether AKS uses the A/B slot switch on ACL nodes or
   always replaces the node, and which Flatcar version a node image is built from.
   The repository documents a stable 4459.x pin and Flatcar stable is now 4757.2.0.

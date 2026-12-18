@@ -1,0 +1,1516 @@
+schema_version: "1.0.0"
+edition: "2026"
+id: heimdallos
+name: HeimdallOS
+homepage: https://heimdallos.github.io/
+repository: https://github.com/HeimdallOS/heimdall
+collected_at: "2026-12-18"
+
+entry_kind:
+  - distribution
+
+category_fit:
+  comparable: full
+  note: >-
+    A distribution with its own versions, images and documentation. Comparable
+    on all fourteen dimensions. Every release so far is a prerelease, and the
+    first one was published on 2026-12-11, one week before this data was
+    collected.
+
+    HeimdallOS is a fork of Talos Linux, which is also an entry. Each dimension
+    note uses three fixed labels. "Inherited from Talos" marks what was in the
+    Talos code at the fork point and still is in the release. "Specific to
+    HeimdallOS" marks what the fork changed or added. "Roadmap, not shipped"
+    marks plans. A roadmap item never sets a value. Where the HeimdallOS
+    documentation states an inherited behaviour, that page is the source, and
+    the Talos profile is not used as evidence.
+
+    How the fork point was found: git merge-base between the HeimdallOS main
+    branch and siderolabs/talos gives commit 60990b12d8c5, dated 2026-12-10.
+    The base record in the repository and the upstream-sync page name the same
+    commit. It is an untagged commit on the way to Talos 1.15.
+
+    What was cut: the repository carries the whole Talos history, so GitHub
+    shows Talos commits, contributors and tags as if they belonged to the fork.
+    This profile counts nothing from before the fork point: no commits, no
+    contributors, no releases and no first-release date. Files that came along
+    unchanged and describe Talos (ADOPTERS.md, RELEASE.md, CHANGELOG.md and
+    security-insights.yml) are not used as evidence about HeimdallOS.
+
+self_description:
+  text: >-
+    HeimdallOS is a free, community-governed fork of [Talos Linux](https://github.com/siderolabs/talos),
+    the immutable operating system for running Kubernetes.
+  source:
+    url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+    type: source-repo
+    title: HeimdallOS README
+    retrieved: "2026-12-18"
+
+version_observed:
+  version: "v1.15.0-heimdall.3"
+  released: "2026-12-17"
+  channel: prerelease
+  method: >-
+    Newest GitHub release on HeimdallOS/heimdall via the releases API, leaving
+    out the weekly edge builds. Every release is marked as a prerelease, so no
+    stable version exists to observe.
+  source:
+    url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+    type: release-notes
+    title: HeimdallOS v1.15.0-heimdall.3
+    retrieved: "2026-12-18"
+  additional_channels:
+    - channel: "edge, weekly build"
+      version: "v1.15.0-edge.20261215"
+      released: "2026-12-15"
+
+taxonomy:
+  workload_scope: kubernetes-appliance
+  construction_model:
+    - vendor-fixed-image
+    - framework
+  root_state_substrate:
+    - ab-partition-image
+  notes: >-
+    Inherited from Talos: all three values. The project says that it "runs the
+    same nodes as Talos Linux: the same immutable system without a shell, the
+    same API, and the same machine configuration."
+
+    framework is the second construction model because the imager container of
+    every release builds images from a recipe, which is a documented path.
+
+    The project states its reason for the fork in its README: "An operating
+    system that many companies depend on should not depend on the plans of one
+    owner. We forked Talos to give it a home that no single company controls,
+    and we want to develop it together with everyone who relies on it." This is
+    the project's stated motivation. It is not evidence about Talos.
+
+dimensions:
+  d01_os_model:
+    normalized:
+      workload_scope: kubernetes-appliance
+      ships_kubernetes: true
+      general_purpose: false
+      shell: "none"
+      ssh: "none"
+      package_manager: "none"
+      non_kubernetes_workloads: "ContainerConfig"
+    summary: >-
+      An immutable operating system for Kubernetes nodes with no shell, no SSH
+      and no package manager. Nodes are managed through the Talos API and, from
+      the second prerelease, also through a Kubernetes-style node API.
+    notes: >-
+      Inherited from Talos: the whole operating model, the API, the machine
+      configuration format and ContainerConfig, which runs a container without
+      Kubernetes. The project describes a release as "a Talos release plus a
+      small series of our patches on top", with the kernel, packages and
+      kubelet taken from upstream.
+
+      Specific to HeimdallOS: the hypervisor that entered the Talos 1.15 branch
+      is removed from the base system, with its virtual machine and storage pool
+      configuration documents. A configuration that contains one of those
+      documents is rejected.
+
+      Roadmap, not shipped: virtual machines as an optional system extension,
+      and SSH as an optional system extension. The roadmap says the base image
+      stays without SSH.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/troubleshoot/
+        type: official-docs
+        title: "Troubleshoot a node or a cluster"
+        retrieved: "2026-12-18"
+        quote: "A HeimdallOS node has no shell and no SSH, so you cannot log in and look around."
+      - url: https://heimdallos.github.io/docs/getting-started/
+        type: official-docs
+        title: "Getting started"
+        retrieved: "2026-12-18"
+        quote: "it has no shell and no package manager, and you manage every node through an API with `talosctl`"
+      - url: https://heimdallos.github.io/docs/explanation/why-heimdallos/
+        type: official-docs
+        title: "Why HeimdallOS"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS runs the same nodes as Talos Linux: the same immutable system without a shell, the same API, and the same machine configuration."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, how HeimdallOS works"
+        retrieved: "2026-12-18"
+        quote: "Every HeimdallOS release is a Talos release plus a small series of our patches on top. The kernel, packages and kubelet stay upstream."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/container/containerconfig.md
+        type: source-repo
+        title: "ContainerConfig reference"
+        retrieved: "2026-12-18"
+        quote: "ContainerConfig declares a container to be run by Talos directly, without Kubernetes."
+      - url: https://heimdallos.github.io/docs/explanation/why-heimdallos/
+        type: official-docs
+        title: "Why HeimdallOS, no hypervisor code in the base system"
+        retrieved: "2026-12-18"
+        quote: "The change shipped in [v1.15.0-heimdall.1](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.1), the first release."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 9"
+        retrieved: "2026-12-18"
+        quote: "We plan to bring virtualization back later as an optional system extension, installed only on the nodes that need it."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 7"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS keeps the API-only model by default, and the base image does not include SSH."
+
+  d02_immutability:
+    normalized:
+      read_only:
+        - /
+      read_only_mechanism: "read-only squashfs mounted as a loop device"
+      integrity_mechanism:
+        - read-only-mount
+      dm_verity: "not documented"
+      survives_upgrade:
+        - "STATE, holding the machine configuration"
+        - "EPHEMERAL, holding etcd, container images and pod data"
+      writable_and_persistent:
+        - STATE
+        - EPHEMERAL (mounted at /var)
+        - META
+      configurable_paths:
+        value: 'yes'
+        evidence: DOCUMENTED
+        how: 'Only to add storage: a UserVolumeConfig document in the machine configuration creates a persistent volume mounted at /var/mnt/<name>.'
+        sources:
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/block/uservolumeconfig.md
+            type: source-repo
+            title: "UserVolumeConfig reference"
+            retrieved: "2026-12-18"
+            quote: "User volume is automatically allocated as a partition on the specified disk and mounted under `/var/mnt/<name>`."
+      mounts_sources:
+        - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+          type: official-docs
+          title: "Upgrades and rollback, the disk layout"
+          retrieved: "2026-12-18"
+          quote: "`loop0` is the root file system of the running version, a read-only squashfs image unpacked from the initramfs"
+        - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+          type: official-docs
+          title: "Upgrades and rollback, STATE"
+          retrieved: "2026-12-18"
+          quote: "`STATE` holds the machine configuration. An upgrade does not touch it"
+        - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+          type: official-docs
+          title: "Upgrades and rollback, EPHEMERAL"
+          retrieved: "2026-12-18"
+          quote: "`EPHEMERAL` holds the data of the running system: the etcd database on a control plane node, container images, and the data of pods that use the node's disk. An upgrade keeps it as well."
+    summary: >-
+      The root file system is a read-only squashfs unpacked from the initramfs.
+      Machine configuration and node data sit on separate partitions that an
+      upgrade leaves in place.
+    notes: >-
+      Inherited from Talos: the squashfs root, the partition layout and
+      SecurityProfileConfig, which runs the container runtime, the kubelet and
+      all pods in their own process and mount namespace.
+
+      Specific to HeimdallOS: control plane nodes have one more persistent
+      directory, /var/lib/discoveryd, for the discovery service. The diff shows
+      no other change to this dimension.
+
+      Roadmap, not shipped: nothing on the roadmap changes this dimension.
+
+      The HeimdallOS pages read do not list the temporary file systems or the
+      overlay directories, so those are not recorded here.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, the disk layout"
+        retrieved: "2026-12-18"
+        quote: "`loop0` is the root file system of the running version, a read-only squashfs image unpacked from the initramfs"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, STATE"
+        retrieved: "2026-12-18"
+        quote: "`STATE` holds the machine configuration. An upgrade does not touch it"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, EPHEMERAL"
+        retrieved: "2026-12-18"
+        quote: "`EPHEMERAL` holds the data of the running system: the etcd database on a control plane node, container images, and the data of pods that use the node's disk. An upgrade keeps it as well."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/runtime/securityprofileconfig.md
+        type: source-repo
+        title: "SecurityProfileConfig reference"
+        retrieved: "2026-12-18"
+        quote: "Workload isolation runs the container runtime plane (CRI containerd, the kubelet, and all pods) inside a dedicated PID and mount namespace"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/system_volumes.go
+        type: source-repo
+        title: "System volumes at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "the snapshot of the in-cluster discovery service, used on control plane nodes only"
+    unknowns:
+      - "Whether any runtime integrity check of the root file system exists on an install without Secure Boot. The HeimdallOS pages do not say."
+
+  d03_artifact:
+    normalized:
+      primary_artifact: installer-container-image
+      derived_artifacts:
+        - iso
+        - raw-disk-image
+        - kernel-and-initramfs
+        - uki
+      oci_registry_distribution: true
+      content_addressable: "a recipe is identified by its SHA-256 hash"
+      mirrorable: true
+      signed: cosign-keyless
+      air_gapped_capable: "image builds work offline from mirrored images"
+      build_service: "image-builder, self-hostable under Apache-2.0"
+    summary: >-
+      An installer container image is the unit of install and upgrade. Each
+      release also has an ISO, a raw disk image, a kernel and an initramfs, and
+      the imager builds other images from a recipe.
+    notes: >-
+      Inherited from Talos: the installer and imager containers, the output
+      kinds and the extension format.
+
+      Specific to HeimdallOS: images are published to ghcr.io/heimdallos and
+      signed from the project's own release workflow. A recipe is a short YAML
+      file, and its hash is its ID. image-builder is a new service that builds
+      the same images over HTTP, serves installers through an OCI registry
+      endpoint and gives machines an iPXE script. The removed hypervisor code
+      is not in the artifacts.
+
+      Roadmap, not shipped: a project-run instance of the Talos Image Factory.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, install"
+        retrieved: "2026-12-18"
+        quote: "To install a new node, boot it from `metal-amd64.iso` or write `metal-amd64.raw.zst` to its disk"
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, verify the release"
+        retrieved: "2026-12-18"
+        quote: "Every image and every file of this release is signed with Sigstore keyless signing from the release workflow of `HeimdallOS/heimdall`."
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, evidence files"
+        retrieved: "2026-12-18"
+        quote: "The release files include an SPDX, CycloneDX and Syft software bill of materials for every image and platform"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe"
+        retrieved: "2026-12-18"
+        quote: "The imager of every HeimdallOS release builds an image from a recipe with one command, offline except for pulling the imager and the extension images, which you can mirror."
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, recipe ID"
+        retrieved: "2026-12-18"
+        quote: "The SHA-256 hash of the recipe is its ID."
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, image kinds"
+        retrieved: "2026-12-18"
+        quote: "name the image kind: `iso`, `metal`, `installer`, a cloud platform such as `aws` or `nocloud`, or any other profile of the imager"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, the service"
+        retrieved: "2026-12-18"
+        quote: "serves the installer through an OCI registry endpoint"
+
+  d04_upgrade:
+    normalized:
+      fleet_upgrade:
+        self_update: "No self-update agent is documented. An operator starts each OS upgrade with talosctl."
+        self_update_sources:
+          - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+            type: release-notes
+            title: "HeimdallOS v1.15.0-heimdall.3, upgrade"
+            retrieved: "2026-12-18"
+            quote: "A node that runs Talos Linux or an earlier HeimdallOS release moves to this one with an ordinary upgrade"
+        paths:
+          - kind: reboot-coordination
+            name: "etcd check before an upgrade"
+            license: "not recorded"
+            filter: true
+            note: "Inherited from Talos. talosctl checks etcd health before the upgrade, and --force skips the check."
+            evidence: DOCUMENTED
+            sources:
+              - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+                type: official-docs
+                title: "Upgrades and rollback, checks before an upgrade"
+                retrieved: "2026-12-18"
+                quote: "`talosctl` checks the versions of the target nodes and, unless you pass `--force`, that etcd is healthy"
+      version_identity:
+        identifier: "HeimdallOS version, plus the recipe ID for an image built with image-builder"
+        condition: "a recipe ID exists only for an image built from a recipe"
+        evidence: DOCUMENTED
+        sources:
+          - url: https://heimdallos.github.io/docs/how-to/custom-images/
+            type: official-docs
+            title: "Build custom images from a recipe, recipe ID"
+            retrieved: "2026-12-18"
+            quote: "The SHA-256 hash of the recipe is its ID."
+      mechanism:
+        - ab-partition-switch
+      scope: whole-os-image
+      scope_note: The bootloader is installed again on every upgrade.
+      scope_sources:
+        - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+          type: official-docs
+          title: "Upgrades and rollback, two copies"
+          retrieved: "2026-12-18"
+          quote: "The system disk keeps two copies of the boot files, the kernel and the initramfs, and the node runs from one of them."
+        - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+          type: official-docs
+          title: "Upgrades and rollback, installer output"
+          retrieved: "2026-12-18"
+          quote: "executing: grub-install --boot-directory=/boot --removable --efi-directory=/boot/EFI /dev/vda"
+      initiator: api-call
+      requires_kubernetes: false
+      requires_vendor_infrastructure: false
+      self_hostable_update_server: true
+      self_hostable_update_source: "Any OCI registry; image-builder can serve installers on-premises"
+      self_hostable_update_server_evidence: DOCUMENTED
+      self_hostable_update_server_note: "There is no update server. The node pulls an installer image from an OCI registry. image-builder can be that registry."
+      self_hostable_build_service: true
+      artifact_verification: "policy-based, permissive by default"
+      update_signature_check:
+        how: opt-in
+        how_sources:
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+            type: source-repo
+            title: "ImageVerificationConfig reference"
+            retrieved: "2026-12-18"
+            quote: "ImageVerificationConfig configures image signature verification policy."
+        via: an image verification policy (ImageVerificationConfig)
+        via_tag: verification policy
+        checks: the node checks the signatures of the images it pulls, including the installer image
+        sources:
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+            type: source-repo
+            title: "ImageVerificationConfig reference"
+            retrieved: "2026-12-18"
+            quote: "ImageVerificationConfig configures image signature verification policy."
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+            type: source-repo
+            title: "ImageVerificationConfig reference, images the OS runs"
+            retrieved: "2026-12-18"
+            quote: "the images Talos itself runs (e.g. the kubelet, etcd, the installer) have to be matched by one of the rules in front of it as well"
+        default:
+          name: a machine with no verification policy
+          checks: not-required
+          sources:
+            - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+              type: source-repo
+              title: "ImageVerificationConfig reference, default"
+              retrieved: "2026-12-18"
+              quote: "An image which matches no rule is allowed without verification."
+        evidence: DOCUMENTED
+      kubernetes_upgrade_separate: true
+      quorum_protection: true
+    summary: >-
+      An upgrade passes the node an installer image. The installer writes the
+      new kernel and initramfs next to the running ones, switches the
+      bootloader and reboots. A Talos node moves to HeimdallOS the same way.
+    notes: >-
+      Inherited from Talos: the two-copy scheme, the installer, the etcd check
+      and ImageVerificationConfig. The installer and bootloader code differ
+      from the fork point only in names and messages.
+
+      Specific to HeimdallOS: the upgrade command returns only when the node
+      has booted and is ready. The project tests the move from Talos and back
+      in QEMU and publishes the results. ShutdownConfig limits how long a stop
+      can take, 10 minutes by default, so a blocked storage mount cannot hold
+      up a reboot without end.
+
+      Roadmap, not shipped: node upgrades through kubectl. The second release
+      post said they would come in the next release. The notes of the third
+      prerelease do not list them.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, two copies"
+        retrieved: "2026-12-18"
+        quote: "The system disk keeps two copies of the boot files, the kernel and the initramfs, and the node runs from one of them."
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, systemd-boot"
+        retrieved: "2026-12-18"
+        quote: "On a machine that boots with UEFI and systemd-boot (the boot method used with Secure Boot), the two copies are two unified kernel images in the `EFI` partition"
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, upgrade"
+        retrieved: "2026-12-18"
+        quote: "A node that runs Talos Linux or an earlier HeimdallOS release moves to this one with an ordinary upgrade"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, checks before an upgrade"
+        retrieved: "2026-12-18"
+        quote: "`talosctl` checks the versions of the target nodes and, unless you pass `--force`, that etcd is healthy"
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, other fixes"
+        retrieved: "2026-12-18"
+        quote: "`upgrade` returns only when the node has booted again and is ready to work"
+      - url: https://heimdallos.github.io/blog/heimdall-3-release/
+        type: announcement
+        title: "HeimdallOS v1.15.0-heimdall.3 release post, shutdown limit"
+        retrieved: "2026-12-18"
+        quote: "The new `ShutdownConfig` document limits the whole stop to a timeout, 10 minutes by default."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, managing nodes with kubectl"
+        retrieved: "2026-12-18"
+        quote: "Node upgrades and applying machine config through kubectl will arrive in the next release."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+        type: source-repo
+        title: "ImageVerificationConfig reference, default"
+        retrieved: "2026-12-18"
+        quote: "An image which matches no rule is allowed without verification."
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, the service"
+        retrieved: "2026-12-18"
+        quote: "serves the installer through an OCI registry endpoint"
+    unknowns:
+      - "Whether a verification rule for HeimdallOS release signatures is documented anywhere. The reference page gives the format only."
+
+  d05_rollback_recovery:
+    normalized:
+      rollback_to_previous: available
+      automatic_rollback_on_boot_failure: "only when the init process fails; machined's fatal-error handler reverts the bootloader to the previous image, so a kernel panic before the init process starts, or a hang, keeps booting the new image (read from the v1.15.0-heimdall.3 source; the docs say that a failed boot sequence switches back)"
+      automatic_rollback_trigger: "fatal error or panic in the init process before the machine reaches ready"
+      automatic_rollback_attempts: 1
+      retained_versions: 2
+      retained_versions_note: "versions on disk, counting the running one: the running image and the previous one"
+      recovery_environment: "maintenance mode, plus a bootloader wipe entry (read from source)"
+      network_independent_recovery: unknown
+      network_independent_recovery_searched: "2026-12-18: the rollback, reset and troubleshooting pages describe recovery through the API only."
+      factory_reset: available
+      interactive_shell_for_recovery: "none"
+    summary: >-
+      One previous OS version stays on disk next to the running one. A rollback
+      needs no download, and the node switches back by itself when the init
+      process fails during the first boot of a new version.
+    notes: >-
+      Inherited from Talos: the whole rollback path. The function that reverts
+      the bootloader is called from the fatal-error handler of the init
+      process, as in the Talos code at the fork point, so the same limit holds:
+      a kernel panic before that process starts, or a silent hang, is not
+      covered by it. A rollback changes only the operating system, not the
+      machine configuration.
+
+      Specific to HeimdallOS: the rollback command drains the pods of the node
+      first and shows its progress. talosctl refuses a reset that would break
+      etcd quorum unless the operator passes an override flag. The project ran
+      an upgrade and rollback scenario on the first prerelease and reports that
+      it passed.
+
+      Roadmap, not shipped: automatic rollback of a configuration change that
+      cuts a node off from the cluster, and scheduled etcd backups to
+      S3-compatible storage.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/app/machined/main.go
+        type: source-repo
+        title: "machined main.go at v1.15.0-heimdall.3, the fatal-error handler"
+        retrieved: "2026-12-18"
+        quote: "revertBootloader(ctx)"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, the automatic part"
+        retrieved: "2026-12-18"
+        quote: "If the boot sequence of the new version fails before that point, the node switches the bootloader back to the previous entry and reboots into the old version without any command from you."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/app/machined/pkg/runtime/v1alpha1/bootloader/grub/encode.go
+        type: source-repo
+        title: "GRUB menu at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "menuentry \"Reset %s installation and return to maintenance mode\""
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, one previous version"
+        retrieved: "2026-12-18"
+        quote: "only one previous version is kept: after two upgrades, the version before the previous one is gone"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, rollback scope"
+        retrieved: "2026-12-18"
+        quote: "a rollback changes only the operating system"
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, other fixes"
+        retrieved: "2026-12-18"
+        quote: "`rollback` drains the node's pods before the rollback and shows how it's going"
+      - url: https://heimdallos.github.io/docs/explanation/why-heimdallos/
+        type: official-docs
+        title: "Why HeimdallOS, a reset that asks before it wipes"
+        retrieved: "2026-12-18"
+        quote: "A reset that would break etcd quorum is refused unless you pass an explicit override flag"
+      - url: https://heimdallos.github.io/docs/project/testing/
+        type: official-docs
+        title: "How HeimdallOS is tested, upgrade and rollback"
+        retrieved: "2026-12-18"
+        quote: "all nodes upgraded from dev.8 to heimdall.1, then one control plane and one worker rolled back"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 5"
+        retrieved: "2026-12-18"
+        quote: "A configuration change that cuts a node off from the cluster is rolled back automatically after a timeout."
+    unknowns:
+      - "Whether a kernel panic before the init process starts, or a silent hang, is covered by any automatic rollback. The documentation does not say."
+
+  d06_customization:
+    normalized:
+      runtime_package_install: "none"
+      mechanisms:
+        - recipe
+        - imager-container
+        - system-extensions
+        - machine-config-patches
+        - container-config
+      customization_points:
+        - build-time
+        - install-time
+        - runtime
+      extension_activation: "install or upgrade only"
+      custom_kernel_modules: "requires building a kernel package and its modules together, because the kernel loads only modules signed with its own key"
+      add_software:
+      - kind: vendor-extensions
+        how: System extensions in the Talos format are built into the installer image, and they activate at install or upgrade. HeimdallOS publishes no extension images of its own yet.
+        evidence: DOCUMENTED
+        sources:
+        - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+          type: official-docs
+          title: "Add a system extension to a running node"
+          retrieved: "2026-12-18"
+          quote: "Extensions are part of the boot image, not of the machine configuration, so adding one means building an installer image that contains it and upgrading the node to that image."
+        - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+          type: official-docs
+          title: "Add a system extension to a running node, extension source"
+          retrieved: "2026-12-18"
+          quote: "HeimdallOS does not publish its own extension images yet"
+    summary: >-
+      Extensions are part of the boot image, so adding one means a new
+      installer image and an upgrade. HeimdallOS does not build extensions
+      itself yet and points to the Talos ones.
+    notes: >-
+      Inherited from Talos: system extensions, the imager and machine
+      configuration patches. Extensions come from siderolabs/extensions.
+
+      Specific to HeimdallOS: the recipe format and the image-builder catalog.
+      The catalog lists only extensions without kernel modules, and the page
+      gives the reason: modules must be signed with the key of the kernel.
+
+      Roadmap, not shipped: extensions built by the project, extensions
+      installed and upgraded as packages, and an own kernel signed with the
+      project's key. A candidate kernel exists as a workflow artifact, and
+      released images do not use it.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+        type: official-docs
+        title: "Add a system extension to a running node"
+        retrieved: "2026-12-18"
+        quote: "Extensions are part of the boot image, not of the machine configuration, so adding one means building an installer image that contains it and upgrading the node to that image."
+      - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+        type: official-docs
+        title: "Add a system extension to a running node, extension source"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS does not publish its own extension images yet"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, the catalog"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS does not build extensions yet, so the catalog lists extensions from siderolabs/extensions that contain no kernel modules"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, kernel modules"
+        retrieved: "2026-12-18"
+        quote: "The HeimdallOS kernel loads only modules signed with its own key, so extensions with modules join the catalog when HeimdallOS builds them."
+      - url: https://heimdallos.github.io/docs/explanation/our-kernel/
+        type: official-docs
+        title: "The HeimdallOS kernel candidate, kernel package"
+        retrieved: "2026-12-18"
+        quote: "The existing `PKG_KERNEL` build variable selects the kernel package for installer and imager builds."
+      - url: https://heimdallos.github.io/docs/explanation/our-kernel/
+        type: official-docs
+        title: "The HeimdallOS kernel candidate"
+        retrieved: "2026-12-18"
+        quote: "Released images still use the upstream kernel; the candidate has not passed the gates required to change that default."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, what is next"
+        retrieved: "2026-12-18"
+        quote: "The second is our own kernel, signed with our key: only with it can we ship our own kernel modules and extensions, and it also lets us support Raspberry Pi 5 officially."
+    unknowns:
+      - "Which Talos extensions with kernel modules load on a released image. The release uses the upstream kernel, and the custom-images page speaks of the HeimdallOS kernel and its own key."
+
+  d07_kubernetes:
+    normalized:
+      requirement: required
+      bundled: bundled
+      independent_lifecycle: "yes"
+      os_manages_kubernetes: "yes"
+      kubernetes_manages_os: "partly: kubectl can read node state and reboot or reset a node; OS upgrades through kubectl are on the roadmap"
+      distributions:
+        - "upstream Kubernetes"
+      kubernetes_versions_supported: "1.33 to 1.38 on v1.15.0-heimdall.3"
+      distribution_options:
+        - distribution: upstream
+          offered: os-managed
+          detail: The OS runs the Kubernetes components from container images that the machine configuration names, so they are not inside the released OS image.
+          sources:
+            - url: https://heimdallos.github.io/docs/how-to/upgrade-kubernetes/
+              type: official-docs
+              title: "Upgrade Kubernetes"
+              retrieved: "2026-12-18"
+              quote: "Its components run from container images named in the machine configuration"
+    summary: >-
+      The system exists to run Kubernetes. The OS manages the control plane and
+      the kubelet, and the two upgrade independently.
+    notes: >-
+      Inherited from Talos: control plane management, the separate Kubernetes
+      upgrade command and the version range. The default kubelet image is still
+      the one that Sidero Labs publishes.
+
+      Specific to HeimdallOS: every node serves the API group
+      node.heimdallos.dev, which the kube-apiserver serves next to its own
+      resources. Kubernetes RBAC then decides who may read node state or
+      restart a node. Control plane nodes also run a discovery service. A
+      configuration made with the HeimdallOS talosctl uses it by default. A
+      configuration made with the Talos talosctl still names the hosted Sidero
+      Labs service.
+
+      Roadmap, not shipped: node upgrades and machine configuration through
+      kubectl, and talosctl as a thin alias over the node API.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/upgrade-kubernetes/
+        type: official-docs
+        title: "Upgrade Kubernetes"
+        retrieved: "2026-12-18"
+        quote: "Its components run from container images named in the machine configuration"
+      - url: https://heimdallos.github.io/docs/how-to/upgrade-kubernetes/
+        type: official-docs
+        title: "Upgrade Kubernetes, independent versions"
+        retrieved: "2026-12-18"
+        quote: "The Kubernetes version is independent of the HeimdallOS version. Upgrading one does not upgrade the other"
+      - url: https://heimdallos.github.io/docs/explanation/upgrades-and-rollback/
+        type: official-docs
+        title: "Upgrades and rollback, what an upgrade does not change"
+        retrieved: "2026-12-18"
+        quote: "An upgrade of HeimdallOS does not upgrade Kubernetes."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/pkg/machinery/compatibility/talos115/talos115.go
+        type: source-repo
+        title: "Kubernetes compatibility range at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "MinimumKubernetesVersion = semver.MustParse(\"1.33.0\")"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/docs/process/releases.md
+        type: source-repo
+        title: "Releases, versions and support"
+        retrieved: "2026-12-18"
+        quote: "Each HeimdallOS release supports the same six minor versions of Kubernetes as the Talos release it is based on."
+      - url: https://heimdallos.github.io/docs/explanation/names-and-defaults/
+        type: official-docs
+        title: "HeimdallOS names and upstream defaults"
+        retrieved: "2026-12-18"
+        quote: "The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`."
+      - url: https://heimdallos.github.io/docs/how-to/manage-nodes-with-kubectl/
+        type: official-docs
+        title: "Manage nodes with kubectl"
+        retrieved: "2026-12-18"
+        quote: "Kubernetes RBAC decides who may read node state and who may reboot or reset a node, and the Kubernetes audit log records every request."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, discovery inside the cluster"
+        retrieved: "2026-12-18"
+        quote: "every control plane node runs the `discoveryd` service, and `talosctl gen config` writes its address into the configuration"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/cmd/talosctl/cmd/mgmt/gen/config.go
+        type: source-repo
+        title: "talosctl gen config at v1.15.0-heimdall.3, the --in-cluster-discovery flag, default true"
+        retrieved: "2026-12-18"
+        quote: "point cluster discovery at the discovery service on the control plane"
+      - url: https://heimdallos.github.io/docs/how-to/in-cluster-discovery/
+        type: official-docs
+        title: "Run discovery inside the cluster"
+        retrieved: "2026-12-18"
+        quote: "a new cluster does this by default"
+      - url: https://heimdallos.github.io/docs/explanation/why-heimdallos/
+        type: official-docs
+        title: "Why HeimdallOS, discovery"
+        retrieved: "2026-12-18"
+        quote: "still writes `discovery.talos.dev` into every configuration it generates"
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, discovery"
+        retrieved: "2026-12-18"
+        quote: "The discovery service registry is off by default in HeimdallOS, so a new cluster does not send its member list to a hosted service."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, managing nodes with kubectl"
+        retrieved: "2026-12-18"
+        quote: "Node upgrades and applying machine config through kubectl will arrive in the next release."
+
+  d08_hardware_platform:
+    normalized:
+      ai_accelerators:
+        items: []
+        note: "The docs name GPU drivers as a use of system extensions. No driver, vendor or tested setup is documented."
+        searched: "2026-12-18: the documentation pages at heimdallos.github.io/docs and their source (HeimdallOS/heimdallos.github.io at f1df55f) have no page on a GPU or accelerator setup. The page plan lists a GPU page that is not written yet, and issue 168, on NVIDIA GPUs, is open."
+        sources:
+          - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+            type: official-docs
+            title: "Add a system extension to a running node"
+            retrieved: "2026-12-18"
+            quote: "a firmware package or a GPU driver, is added as a system extension"
+          - url: https://heimdallos.github.io/docs/how-to/custom-images/
+            type: official-docs
+            title: "Build custom images from a recipe, the catalog"
+            retrieved: "2026-12-18"
+            quote: "HeimdallOS does not build extensions yet, so the catalog lists extensions from siderolabs/extensions that contain no kernel modules"
+      architectures_released:
+        - amd64
+      architectures_absent:
+        - arm64
+        - riscv64
+      platforms:
+        - bare-metal
+        - virtual-machines
+      tpm: "configuration for disk encryption keys; no successful run documented"
+      extension_mechanism: "system extensions from siderolabs/extensions"
+    summary: >-
+      The released OS images are for amd64 only. The release files include arm64
+      builds of the talosctl client, not of the operating system.
+    notes: >-
+      Inherited from Talos: the kernel, the packages and the platform code. The
+      source still builds for arm64, and the imager lists cloud profiles.
+      Neither counts as a released artifact.
+
+      Specific to HeimdallOS: the release workflow builds linux/amd64 by
+      default. The project publishes its test results, and the guides were
+      recorded on QEMU virtual machines.
+
+      Roadmap, not shipped: Raspberry Pi 5 support, NVIDIA GPU support and an own kernel. Candidate
+      images for Raspberry Pi 5 exist as workflow artifacts, and the page says
+      they are not release assets.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, install"
+        retrieved: "2026-12-18"
+        quote: "To install a new node, boot it from `metal-amd64.iso` or write `metal-amd64.raw.zst` to its disk"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/.github/workflows/heimdall-release.yaml
+        type: source-repo
+        title: "Release workflow, default platform"
+        retrieved: "2026-12-18"
+        quote: "PLATFORM: ${{ inputs.platform || 'linux/amd64' }}"
+      - url: https://heimdallos.github.io/docs/how-to/install-on-raspberry-pi/
+        type: official-docs
+        title: "Test the Raspberry Pi 5 candidate"
+        retrieved: "2026-12-18"
+        quote: "These are candidate workflow artifacts, not release assets."
+      - url: https://heimdallos.github.io/docs/explanation/names-and-defaults/
+        type: official-docs
+        title: "HeimdallOS names and upstream defaults"
+        retrieved: "2026-12-18"
+        quote: "The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`."
+      - url: https://heimdallos.github.io/docs/explanation/our-kernel/
+        type: official-docs
+        title: "The HeimdallOS kernel candidate"
+        retrieved: "2026-12-18"
+        quote: "Released images still use the upstream kernel; the candidate has not passed the gates required to change that default."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, what is next"
+        retrieved: "2026-12-18"
+        quote: "The second is our own kernel, signed with our key: only with it can we ship our own kernel modules and extensions, and it also lets us support Raspberry Pi 5 officially."
+    unknowns:
+      - "Whether any release has been tested on physical servers. The guides and published runs use QEMU."
+      - "When arm64 images will be released."
+
+  d09_provisioning:
+    normalized:
+      config_tools:
+        - name: "Machine configuration (machined, gRPC API)"
+          license: "MPL-2.0"
+          earliest: before-services
+          latest: running-node
+          repeat: [every-boot, on-demand]
+          scope: [files-and-units]
+          cell_notes: "Inherited from Talos. No reconcile: no page read says that the node fetches new configuration on its own. The config writes files; no cited source shows it defining units, so the scope value is the nearest one, files and units."
+          field_sources:
+            - fields: [earliest]
+              url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/app/machined/pkg/runtime/v1alpha1/v1alpha1_sequencer.go
+              title: "HeimdallOS boot sequencer at v1.15.0-heimdall.3"
+              retrieved: "2026-12-18"
+              note: "The sequencer runs LoadConfig and WriteUserFiles before StartAllServices."
+            - fields: [latest, repeat]
+              url: https://heimdallos.github.io/docs/explanation/machine-configuration/
+              title: "Machine configuration, apply modes"
+              retrieved: "2026-12-18"
+              quote: "In this release every change is applied live"
+            - fields: [repeat]
+              url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/app/machined/pkg/controllers/config/acquire.go
+              title: "Config acquire controller at v1.15.0-heimdall.3"
+              retrieved: "2026-12-18"
+              quote: "start always with loading config from disk"
+            - fields: [scope]
+              url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/runtime/etcfileconfig.md
+              title: "EtcFileConfig reference at v1.15.0-heimdall.3"
+              retrieved: "2026-12-18"
+              note: "EtcFileConfig configures a user-managed file under /etc. No command field was found."
+          change_after_first_boot: "Yes, through the API"
+          evidence: DOCUMENTED
+          sources:
+            - url: https://heimdallos.github.io/docs/explanation/machine-configuration/
+              type: official-docs
+              title: "Machine configuration"
+              retrieved: "2026-12-18"
+              quote: "everything you would normally set by editing files under `/etc` lives in one place: the machine configuration"
+            - url: https://heimdallos.github.io/docs/explanation/machine-configuration/
+              type: official-docs
+              title: "Machine configuration, controllers"
+              retrieved: "2026-12-18"
+              quote: "When the configuration changes, each controller recomputes its output and changes only what differs."
+      methods:
+        - iso
+        - raw-disk-image
+        - cloud-image
+        - pxe
+        - unattended-install
+      config_mechanism: "declarative machine configuration, applied over the API"
+      config_reapplied: "controllers recompute their output when the configuration changes"
+    summary: >-
+      A node boots from the ISO or the raw disk image, or over the network, and
+      gets one declarative machine configuration through the API.
+    notes: >-
+      Inherited from Talos: the machine configuration format, the API call that
+      applies it, its modes and UnattendedInstallConfig.
+
+      Specific to HeimdallOS: no cloud image is released. The adopter builds one
+      from a recipe, with the imager or image-builder. image-builder also serves
+      an iPXE script for each recipe. The new configuration document is
+      ShutdownConfig, and the hypervisor documents are gone.
+
+      Roadmap, not shipped: a provisioning service in the cluster that boots
+      new servers over the network, TPM attestation of those servers, and a
+      heimdall init command for small clusters.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/explanation/machine-configuration/
+        type: official-docs
+        title: "Machine configuration"
+        retrieved: "2026-12-18"
+        quote: "everything you would normally set by editing files under `/etc` lives in one place: the machine configuration"
+      - url: https://heimdallos.github.io/docs/explanation/machine-configuration/
+        type: official-docs
+        title: "Machine configuration, controllers"
+        retrieved: "2026-12-18"
+        quote: "When the configuration changes, each controller recomputes its output and changes only what differs."
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, install"
+        retrieved: "2026-12-18"
+        quote: "To install a new node, boot it from `metal-amd64.iso` or write `metal-amd64.raw.zst` to its disk"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, image kinds"
+        retrieved: "2026-12-18"
+        quote: "name the image kind: `iso`, `metal`, `installer`, a cloud platform such as `aws` or `nocloud`, or any other profile of the imager"
+      - url: https://heimdallos.github.io/docs/how-to/custom-images/
+        type: official-docs
+        title: "Build custom images from a recipe, network boot"
+        retrieved: "2026-12-18"
+        quote: "To boot machines over the network, point iPXE at the script of the recipe."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/runtime/unattendedinstallconfig.md
+        type: source-repo
+        title: "UnattendedInstallConfig reference"
+        retrieved: "2026-12-18"
+        quote: "The installer describes the source of the installation."
+      - url: https://heimdallos.github.io/blog/heimdall-3-release/
+        type: announcement
+        title: "HeimdallOS v1.15.0-heimdall.3 release post, shutdown limit"
+        retrieved: "2026-12-18"
+        quote: "The new `ShutdownConfig` document limits the whole stop to a timeout, 10 minutes by default."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 6"
+        retrieved: "2026-12-18"
+        quote: "A provisioning service that runs in the cluster boots new servers over the network"
+
+  d10_security:
+    normalized:
+      boot_trust_chain:
+        level: 3
+        how: opt-in
+        how_sources:
+          - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+            type: official-docs
+            title: "Encrypt disks with a TPM"
+            retrieved: "2026-12-18"
+            quote: "The imager adds that key only when it builds a signed UKI for Secure Boot; a UKI from the plain `metal` profile does not have it."
+        via: Secure Boot UKI
+        via_detail: a UKI that the adopter builds and signs with the imager; no release contains one
+        route: usi
+        artifact: signed UKI
+        note: The squashfs root is inside the UKI initramfs. The project documents no successful boot of this path yet
+        default:
+          name: the released ISO and disk image
+          level: not-documented
+          reason: the release has no Secure Boot image, and the default imager profile has Secure Boot off
+          sources:
+            - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+              type: official-docs
+              title: "Add a system extension, imager profile output"
+              retrieved: "2026-12-18"
+              quote: "secureboot: false"
+        evidence: INFERRED
+        inferred_from: >-
+          The imager at v1.15.0-heimdall.3 still has the secureboot-iso and
+          secureboot-metal profiles. The code in internal/pkg/secureboot and
+          internal/pkg/measure has no difference from the Talos fork point. The Dockerfile puts the squashfs root into
+          the initramfs, which is part of the UKI, so a signature over the UKI
+          covers the root. The disk encryption page says that the imager builds
+          a signed UKI for Secure Boot.
+        sources:
+          - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+            type: official-docs
+            title: "Encrypt disks with a TPM"
+            retrieved: "2026-12-18"
+            quote: "The imager adds that key only when it builds a signed UKI for Secure Boot; a UKI from the plain `metal` profile does not have it."
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/pkg/imager/profile/default.go
+            type: source-repo
+            title: "Imager profiles at v1.15.0-heimdall.3"
+            retrieved: "2026-12-18"
+            quote: "\"secureboot-metal\": {"
+          - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/Dockerfile
+            type: source-repo
+            title: "Dockerfile at v1.15.0-heimdall.3, the squashfs goes into the initramfs"
+            retrieved: "2026-12-18"
+            quote: "COPY --link --from=squashfs-amd64 /rootfs.sqsh ."
+          - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+            type: official-docs
+            title: "Encrypt disks with a TPM, no successful run"
+            retrieved: "2026-12-18"
+            quote: "It has no successful run yet: both attempts below, in a QEMU virtual machine that itself runs inside a virtual machine, stopped in the UEFI firmware before the kernel started."
+      secure_boot: "opt-in, with an image the adopter builds and signs; no successful run documented"
+      measured_boot: "opt-in, part of the same path; no successful run documented"
+      tpm: "disk encryption key binding; no successful run documented"
+      integrity: read-only-mount
+      dm_verity: "not documented"
+      disk_encryption: "available with a static passphrase; the TPM path has no successful run documented"
+      artifact_verification: "configurable policy, permissive by default"
+      sbom: "SPDX, CycloneDX and Syft, for every image and platform"
+      provenance: "Sigstore bundle per release file"
+      fips: "none: an ordinary release is not described as FIPS-enabled"
+      mandatory_access_control: "SELinux, permissive by default"
+      kernel_module_signing: enforced
+      shell_present: false
+      default_on:
+        - read-only-squashfs-root
+        - kernel-module-signature-enforcement
+        - mutual-tls-api
+      default_on_note: "Only what a HeimdallOS source states. The hardening inherited from Talos is larger than this list."
+      opt_in:
+        - selinux-enforcing
+        - secure-boot
+        - disk-encryption
+        - fail-closed-image-verification
+    summary: >-
+      The node has no shell, no SSH and no package manager, and its root is
+      read-only. Release files are signed and come with SBOMs and vulnerability
+      statements. Secure Boot needs an image that the adopter builds.
+    notes: >-
+      Inherited from Talos: the hardening that comes from the design, the kernel
+      command line with module signature enforcement, the Secure Boot and TPM
+      code, disk encryption and the image verification policy.
+
+      Specific to HeimdallOS: keyless signatures from the project's own
+      workflow, SBOMs in three formats from this release on, and a release gate that stops on a
+      fixable high or critical vulnerability without a published explanation. A
+      support bundle is written without encryption unless the operator passes a
+      key. At the fork point the Talos client encrypted it to built-in keys.
+      The security policy gives a private reporting form. It names no response
+      time and no supported versions.
+
+      Roadmap, not shipped: FIPS 140-3 builds, TPM attestation of new servers
+      and test runs with Secure Boot and a TPM.
+
+      The boot trust chain value is INFERRED. The code path is the Talos one,
+      unchanged. No HeimdallOS page records a boot with Secure Boot on. The page
+      on TPM disk encryption records two attempts on a development build, and
+      both stopped in the firmware. Neither attempt used a Secure Boot image,
+      and the project points to the firmware in its nested test environment.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/troubleshoot/
+        type: official-docs
+        title: "Troubleshoot a node or a cluster"
+        retrieved: "2026-12-18"
+        quote: "A HeimdallOS node has no shell and no SSH, so you cannot log in and look around."
+      - url: https://heimdallos.github.io/docs/how-to/system-extensions/
+        type: official-docs
+        title: "Add a system extension, kernel command line"
+        retrieved: "2026-12-18"
+        quote: "selinux=1 module.sig_enforce=1 proc_mem.force_override=never"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/internal/pkg/selinux/selinux.go
+        type: source-repo
+        title: "SELinux mode at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "By default if SELinux is enabled we consider it to be permissive."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+        type: source-repo
+        title: "HeimdallOS README, node API"
+        retrieved: "2026-12-18"
+        quote: "it is managed entirely through an API protected by mutual TLS"
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, verify the release"
+        retrieved: "2026-12-18"
+        quote: "Every image and every file of this release is signed with Sigstore keyless signing from the release workflow of `HeimdallOS/heimdall`."
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3, evidence files"
+        retrieved: "2026-12-18"
+        quote: "The release files include an SPDX, CycloneDX and Syft software bill of materials for every image and platform"
+      - url: https://heimdallos.github.io/docs/explanation/image-evidence/
+        type: official-docs
+        title: "Image signatures, SBOMs and vulnerability evidence"
+        retrieved: "2026-12-18"
+        quote: "A fixable high or critical finding not suppressed by an applicable VEX statement stops publication."
+      - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+        type: official-docs
+        title: "Encrypt disks with a TPM"
+        retrieved: "2026-12-18"
+        quote: "The imager adds that key only when it builds a signed UKI for Secure Boot; a UKI from the plain `metal` profile does not have it."
+      - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+        type: official-docs
+        title: "Encrypt disks with a TPM, no successful run"
+        retrieved: "2026-12-18"
+        quote: "It has no successful run yet: both attempts below, in a QEMU virtual machine that itself runs inside a virtual machine, stopped in the UEFI firmware before the kernel started."
+      - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+        type: official-docs
+        title: "Encrypt disks with a TPM, the cause of the failures"
+        retrieved: "2026-12-18"
+        quote: "both failures point to the UEFI firmware under nested virtualization in this environment"
+      - url: https://heimdallos.github.io/docs/how-to/disks-and-volumes/
+        type: official-docs
+        title: "Manage disks, user volumes and disk encryption"
+        retrieved: "2026-12-18"
+        quote: "Encryption and size of a system volume take effect when the volume is created"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+        type: source-repo
+        title: "ImageVerificationConfig reference, default"
+        retrieved: "2026-12-18"
+        quote: "An image which matches no rule is allowed without verification."
+      - url: https://heimdallos.github.io/docs/reference/compliance-mapping/
+        type: official-docs
+        title: "Compliance mapping, FIPS"
+        retrieved: "2026-12-18"
+        quote: "An ordinary release is not described as FIPS-enabled."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/cmd/talosctl/cmd/talos/support.go
+        type: source-repo
+        title: "talosctl support at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "The bundle is written unencrypted to the local file named by --output."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/SECURITY.md
+        type: governance-doc
+        title: "HeimdallOS security policy"
+        retrieved: "2026-12-18"
+        quote: "The maintainers reply to the report, agree on the next steps with you, and keep you informed while the fix is prepared."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 1"
+        retrieved: "2026-12-18"
+        quote: "FIPS 140-3 builds that are free for everyone"
+    unknowns:
+      - "Whether a HeimdallOS image has booted with Secure Boot on. No page read records such a run."
+
+  d11_operations_debugging:
+    normalized:
+      ssh: "none"
+      local_shell: "none"
+      api: "declarative gRPC API of Talos, with role-based access control, plus the node.heimdallos.dev Kubernetes API"
+      debug_container: "talosctl debug"
+      support_bundle: "talosctl support, not encrypted by default"
+      works_without_kubernetes: "yes"
+    summary: >-
+      No SSH and no shell. An operator uses talosctl, or kubectl for the
+      operations that the node API covers.
+    notes: >-
+      Inherited from Talos: the gRPC API, its access roles, talosctl with logs,
+      packet capture and resource views, and the debug command.
+
+      Specific to HeimdallOS: the node API for kubectl, which reads node state
+      and can reboot or reset a node; talosctl diag, which runs ping,
+      traceroute, name lookup and HTTP checks from the node and needs no
+      Kubernetes; and a reset command that asks for confirmation.
+
+      Roadmap, not shipped: the remaining talosctl tasks through kubectl, and
+      the optional SSH extension.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/troubleshoot/
+        type: official-docs
+        title: "Troubleshoot a node or a cluster"
+        retrieved: "2026-12-18"
+        quote: "A HeimdallOS node has no shell and no SSH, so you cannot log in and look around."
+      - url: https://heimdallos.github.io/docs/how-to/troubleshoot/
+        type: official-docs
+        title: "Troubleshoot a node or a cluster, API roles"
+        retrieved: "2026-12-18"
+        quote: "reading logs and state needs at least the `os:reader` role, changing the configuration needs `os:admin`"
+      - url: https://heimdallos.github.io/docs/reference/cli/
+        type: official-docs
+        title: "talosctl reference, debug"
+        retrieved: "2026-12-18"
+        quote: "Run a debug container from an image archive or reference"
+      - url: https://heimdallos.github.io/docs/how-to/manage-nodes-with-kubectl/
+        type: official-docs
+        title: "Manage nodes with kubectl"
+        retrieved: "2026-12-18"
+        quote: "Kubernetes RBAC decides who may read node state and who may reboot or reset a node, and the Kubernetes audit log records every request."
+      - url: https://heimdallos.github.io/docs/how-to/network-diagnostics/
+        type: official-docs
+        title: "Network diagnostics"
+        retrieved: "2026-12-18"
+        quote: "The checks need neither Kubernetes nor a container image"
+      - url: https://heimdallos.github.io/docs/explanation/why-heimdallos/
+        type: official-docs
+        title: "Why HeimdallOS, a reset that asks before it wipes"
+        retrieved: "2026-12-18"
+        quote: "A reset that would break etcd quorum is refused unless you pass an explicit override flag"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/cmd/talosctl/cmd/talos/support.go
+        type: source-repo
+        title: "talosctl support at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "The bundle is written unencrypted to the local file named by --output."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 7"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS keeps the API-only model by default, and the base image does not include SSH."
+
+  d12_fleet_management:
+    normalized:
+      core_project:
+        - "talosctl, with several nodes in one command"
+        - "etcd check before an upgrade"
+        - "node API for kubectl"
+      oss_companion:
+        - name: image-builder
+          repo: https://github.com/HeimdallOS/image-builder
+          license: Apache-2.0
+          org: HeimdallOS
+          note: "Builds images from recipes. Its API has no authentication."
+        - name: discovery-service
+          repo: https://github.com/HeimdallOS/discovery-service
+          license: Apache-2.0
+          org: HeimdallOS
+          note: "Cluster member discovery, compatible with the Talos protocol. It is also built into control plane nodes."
+      commercial: []
+      cluster_api:
+        os_specific_provider: "none of its own"
+        maintainer: "none documented"
+        upstream_provider_list: "not listed under its own name"
+        provisions: "not applicable: the project checked that the Talos providers generate a configuration that a HeimdallOS node accepts, and it makes no claim about infrastructure lifecycle"
+        bootstrap_target: "Talos machine configuration, through the Talos providers"
+    summary: >-
+      The project offers no fleet inventory or desired-state product. It ships
+      an image build service and a discovery service, both open source.
+    notes: >-
+      Inherited from Talos: talosctl with several nodes, and the API that Talos
+      tools use.
+
+      Specific to HeimdallOS: image-builder and discovery-service, both written
+      new under Apache-2.0. The project checked the Terraform provider,
+      talhelper, talm and the Cluster API Talos providers against its nodes.
+      The comparison says that Omni, the Sidero Labs fleet product, is outside
+      of it.
+
+      Roadmap, not shipped: a provisioning service that shows each new server
+      as a Kubernetes resource.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://heimdallos.github.io/docs/project/differences/
+        type: official-docs
+        title: "Differences from Talos Linux, Cluster API"
+        retrieved: "2026-12-18"
+        quote: "Configuration generation/apply fallback; no infrastructure lifecycle claim"
+      - url: https://heimdallos.github.io/docs/project/differences/
+        type: official-docs
+        title: "Differences from Talos Linux, Omni"
+        retrieved: "2026-12-18"
+        quote: "Omni is outside this matrix."
+      - url: https://github.com/HeimdallOS/image-builder/blob/d56171b39319175c65984cfceaa66caaf36f5304/README.md
+        type: source-repo
+        title: "image-builder README"
+        retrieved: "2026-12-18"
+        quote: "The API has no authentication."
+      - url: https://github.com/HeimdallOS/discovery-service/blob/e2b9fdedb57846bac3178c5f2b70bba898f73a90/README.md
+        type: source-repo
+        title: "discovery-service README"
+        retrieved: "2026-12-18"
+        quote: "An open-source cluster discovery service for HeimdallOS and Talos Linux nodes, licensed under Apache-2.0."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 6"
+        retrieved: "2026-12-18"
+        quote: "A provisioning service that runs in the cluster boots new servers over the network"
+    unknowns:
+      - "Whether Omni can manage HeimdallOS nodes. The project's comparison leaves it out."
+
+  d13_governance:
+    normalized:
+      license: "MPL-2.0 for inherited code, Apache-2.0 for new files"
+      open_source: true
+      open_governance: documented
+      vendor_neutral_ownership: unknown
+      foundation: "none"
+      foundation_note: "An application to the CNCF Sandbox is on the roadmap."
+      trademark_holder: unknown
+      primary_commercial_sponsor: "none named"
+      contributor_agreement: "DCO; the project rules out a contributor license agreement"
+      contribution_diversity:
+        method: >-
+          Non-merge commits on the main branch after the fork point, 60990b12d8c5
+          of 2026-12-10, counted from git on 2026-12-18. The inherited Talos
+          commits and their authors are left out. Two author names that belong
+          to one GitHub account are counted as one person. Counts individuals,
+          not organizations.
+        value: >-
+          214 commits by 4 people in eight days: 204, 6, 3 and 1. The two people
+          with the most commits are the two listed maintainers. MAINTAINERS.md
+          names no employers.
+    summary: >-
+      A community fork with a published governance document, two maintainers and
+      no foundation. No legal holder of the assets is named.
+    notes: >-
+      Inherited from Talos: the MPL-2.0 license of the Talos code.
+
+      Specific to HeimdallOS: everything else. GOVERNANCE.md says that the
+      organization, the repositories and the container registry "belong to the
+      project, not to a person or a company". Decisions use lazy consensus.
+      Maintainers with the same employer hold at most one third of the votes,
+      with an exception that applies today: while the maintainers have fewer
+      than three employers, the votes of each employer count equally.
+      New files are Apache-2.0. Contributors sign off with the DCO.
+
+      vendor_neutral_ownership is unknown because the documents name no legal
+      holder, such as a foundation, for the name and the assets. The README
+      says that the project is not affiliated with Sidero Labs or Yardi.
+
+      Roadmap, not shipped: an application to the CNCF Sandbox, and a move of
+      the inherited code from MPL-2.0 to Apache-2.0.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+        type: governance-doc
+        title: "HeimdallOS governance, nobody owns the project"
+        retrieved: "2026-12-18"
+        quote: "The GitHub organization, the repositories, the website, the container registry and any domain names belong to the project, not to a person or a company."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+        type: governance-doc
+        title: "HeimdallOS governance, votes"
+        retrieved: "2026-12-18"
+        quote: "maintainers who work for the same employer have at most one third of the votes between them"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+        type: governance-doc
+        title: "HeimdallOS governance, exception to the vote limit"
+        retrieved: "2026-12-18"
+        quote: "While the project has fewer than three employers among its maintainers, each employer's votes count equally."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+        type: governance-doc
+        title: "HeimdallOS governance, no contributor agreement"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS will never require a Contributor License Agreement or a copyright assignment."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/MAINTAINERS.md
+        type: governance-doc
+        title: "HeimdallOS maintainers"
+        retrieved: "2026-12-18"
+        quote: "| George Gaál | [@gecube](https://github.com/gecube) |"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+        type: source-repo
+        title: "HeimdallOS README, license"
+        retrieved: "2026-12-18"
+        quote: "Code inherited from Talos is licensed under the [Mozilla Public License 2.0](LICENSE)."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/LICENSING.md
+        type: governance-doc
+        title: "HeimdallOS licensing"
+        retrieved: "2026-12-18"
+        quote: "New files carry this header"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+        type: source-repo
+        title: "HeimdallOS README, trademarks"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS is an independent project and is not affiliated with or endorsed by Sidero Labs or Yardi."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+        type: source-repo
+        title: "HeimdallOS README, why we forked Talos"
+        retrieved: "2026-12-18"
+        quote: "An operating system that many companies depend on should not depend on the plans of one owner."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/README.md
+        type: source-repo
+        title: "HeimdallOS README, why we forked Talos"
+        retrieved: "2026-12-18"
+        quote: "We forked Talos to give it a home that no single company controls, and we want to develop it together with everyone who relies on it."
+      - url: https://heimdallos.github.io/blog/heimdall-2-release/
+        type: announcement
+        title: "Why we forked Talos Linux, who owns the project"
+        retrieved: "2026-12-18"
+        quote: "its owners always include people from at least two different companies"
+      - url: https://github.com/HeimdallOS/heimdall/commit/50d9261e3
+        type: source-repo
+        title: "First commit of the fork, 2026-12-10"
+        retrieved: "2026-12-18"
+        quote: "docs: introduce HeimdallOS as a community fork of Talos Linux (#1)"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 10"
+        retrieved: "2026-12-18"
+        quote: "we will apply for the CNCF Sandbox"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/ROADMAP.md
+        type: source-repo
+        title: "HeimdallOS roadmap, item 8"
+        retrieved: "2026-12-18"
+        quote: "Its goal is to move HeimdallOS from MPL-2.0 to Apache-2.0"
+    unknowns:
+      - "Who legally holds the HeimdallOS name, the domain and the registry account."
+      - "The employers of the two maintainers. The release post says that the organization owners always include people from at least two companies, and no page names them."
+
+  d14_maturity:
+    normalized:
+      first_release: "2026-12-11"
+      first_stable: "none yet"
+      current_version: "v1.15.0-heimdall.3"
+      current_version_date: "2026-12-17"
+      release_cadence: "edge builds every Monday by policy; stable releases follow Talos releases"
+      observed_intervals: "prereleases on 2026-12-11, 2026-12-14 and 2026-12-17; one edge build on 2026-12-15"
+      support_model: versioned-with-eol
+      support_window: "the two newest minor versions by policy; no stable version exists yet"
+      commercial_support: unknown
+      commercial_support_searched: "2026-12-18: README.md, GOVERNANCE.md, docs/process/releases.md and the documentation site name no company that sells support."
+    summary: >-
+      Eight days old at collection. Three numbered prereleases exist and no
+      stable release. The published policy supports the two newest minor
+      versions.
+    notes: >-
+      Inherited from Talos: the version number of the line, 1.15. The age, the
+      adopters and the release history of Talos are not counted here.
+
+      Specific to HeimdallOS: the release series, which starts at
+      v1.15.0-heimdall.1 on 2026-12-11. The project says that the current
+      version "is a prerelease, because it is built from the Talos 1.15 branch,
+      which has no final release yet."
+
+      Roadmap, not shipped: a stable release. The roadmap text says that the
+      first release is built from Talos v1.14. The published releases are built
+      from the 1.15 branch.
+    evidence: DOCUMENTED
+    sources:
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.1
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.1, the first release of the fork"
+        retrieved: "2026-12-18"
+      - url: https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.3
+        type: release-notes
+        title: "HeimdallOS v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "HeimdallOS is a community fork of Talos Linux and keeps its API and machine configuration format"
+      - url: https://heimdallos.github.io/blog/heimdall-3-release/
+        type: announcement
+        title: "HeimdallOS v1.15.0-heimdall.3 release post"
+        retrieved: "2026-12-18"
+        quote: "it is a prerelease, because it is built from the Talos 1.15 branch, which has no final release yet"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/hack/heimdall/upstream/base.json
+        type: source-repo
+        title: "Upstream base record at v1.15.0-heimdall.3"
+        retrieved: "2026-12-18"
+        quote: "Keep the original fork point until stable v1.15.0; never bootstrap on a prerelease."
+      - url: https://heimdallos.github.io/docs/project/upstream-sync/
+        type: official-docs
+        title: "How HeimdallOS follows Talos Linux"
+        retrieved: "2026-12-18"
+        quote: "The versioned base is commit `60990b12d8c5914b9ae0cdfd45632d81d3342342`."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/docs/process/releases.md
+        type: source-repo
+        title: "Releases, versions and support, what is supported"
+        retrieved: "2026-12-18"
+        quote: "We support the two newest minor versions."
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/docs/process/releases.md
+        type: source-repo
+        title: "Releases, versions and support, channels"
+        retrieved: "2026-12-18"
+        quote: "It is published every Monday as a prerelease"
+      - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/GOVERNANCE.md
+        type: governance-doc
+        title: "HeimdallOS governance, commercial use"
+        retrieved: "2026-12-18"
+        quote: "Companies are free to sell support, hosting and services around HeimdallOS, but not to close parts of the project itself."
+    unknowns:
+      - "Whether any company sells support for HeimdallOS. The governance document allows it, and no offer was found."
+
+tradeoffs:
+  buys:
+    - "A single machine contract, kept compatible with Talos: no shell, no SSH, no package manager, and one declarative configuration for the node."
+    - "A Talos node moves to HeimdallOS, and back, with an ordinary upgrade command."
+    - "Cluster discovery runs on the cluster's own control plane nodes under an Apache-2.0 license, so a new cluster configured with the HeimdallOS talosctl does not depend on a hosted service."
+    - "Kubernetes RBAC and the Kubernetes audit log cover node reads, reboots and resets through the node API."
+    - "OS and Kubernetes versions upgrade independently."
+    - "Release files are signed and have an SBOM. From v1.15.0-heimdall.3, vulnerability statements are published too."
+    - "A published governance document that limits the votes of any one employer to one third, once the maintainers have three or more employers."
+  costs:
+    - "No stable release exists. Every version is a prerelease built from a Talos branch that is not final."
+    - "Released OS images are for amd64 only."
+    - "No Secure Boot image is released, and the project documents no successful run of its TPM disk encryption path."
+    - "Extensions with kernel modules are not in the catalog, and the project builds no extensions of its own."
+    - "To require signed images, an operator must add a rule. The verification policy allows unmatched images by default."
+    - "What triggers automatic rollback, a fatal error or panic in init before the machine is ready, had to be read from source."
+    - "No foundation, and no legal holder of the name and assets is documented."
+    - "The kernel, packages, kubelet image and extensions still come from Sidero Labs registries."
+maintainers_fact:
+  text: "Two maintainers; maintainer affiliation not published."
+  evidence: DOCUMENTED
+  sources:
+    - url: https://github.com/HeimdallOS/heimdall/blob/v1.15.0-heimdall.3/MAINTAINERS.md
+      type: governance-doc
+      title: "HeimdallOS maintainers"
+      retrieved: "2026-12-18"
+      quote: "| George Gaál | [@gecube](https://github.com/gecube) |"
+known_issues:
+  - text: "The page on TPM disk encryption records no successful run. Both attempts, in nested QEMU on a development build, stopped in the firmware before the kernel started. Neither attempt used a Secure Boot image. The project points to the firmware in its nested test environment."
+    kind: unverified
+    sources:
+      - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+        type: official-docs
+        title: "Encrypt disks with a TPM, no successful run"
+        retrieved: "2026-12-18"
+        quote: "It has no successful run yet: both attempts below, in a QEMU virtual machine that itself runs inside a virtual machine, stopped in the UEFI firmware before the kernel started."
+      - url: https://heimdallos.github.io/docs/how-to/disk-encryption/
+        type: official-docs
+        title: "Encrypt disks with a TPM, the cause of the failures"
+        retrieved: "2026-12-18"
+        quote: "both failures point to the UEFI firmware under nested virtualization in this environment"
+  - text: "Setting a network link to down in the configuration did not bring it down while DHCP was active. The project found this in its own tests of the first prerelease, and issue 121 was open on 2026-12-18. The network code is unchanged from the Talos fork point. Whether Talos releases behave the same way was not tested."
+    kind: defect
+    sources:
+      - url: https://heimdallos.github.io/docs/project/testing/
+        type: official-docs
+        title: "How HeimdallOS is tested, issue 121"
+        retrieved: "2026-12-18"
+        quote: "`LinkConfig` with `up: false` was accepted, but merging it with the DHCP link specification kept the interface up."
+open_questions:
+  - "When is a stable release planned: with Talos 1.15.0, or later?"
+  - "Who legally holds the HeimdallOS name, the domain and the registry account? Is a foundation or a fiscal host planned before the CNCF Sandbox application?"
+  - "Which employers do the maintainers have? The voting rule depends on it."
+  - "How does someone become a maintainer? GOVERNANCE.md asks for a two-thirds vote, and the website describes acceptance when nobody objects in two weeks."
+  - "Has a HeimdallOS image booted with Secure Boot on, and will the project release a Secure Boot image signed with its own key?"
+  - "Which Talos extensions with kernel modules load on a released image?"
+  - "When will arm64 images be released?"
+  - "Has any release run on physical servers?"
+  - "What exactly triggers automatic rollback? Does a kernel panic before the init process starts, or a silent hang, also trigger it?"
+  - "How fast do Talos security fixes reach a HeimdallOS release? The release policy says the maintainers port them by hand until the automation runs."
+  - "Does the project offer, or plan, commercial support through any company?"
+
+follow_up_research: []
+
+corrections: []

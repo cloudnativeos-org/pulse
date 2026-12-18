@@ -536,6 +536,7 @@ says "source to add" rather than inventing one.
 | Kairos | Standard images bundle a Kubernetes distribution, k3s or k0s. Core images ship none. | [Kairos image matrix](https://kairos.io/docs/reference/image_matrix/), [Choosing a Kubernetes distribution](https://kairos.io/docs/examples/choosing-kubernetes-distribution/) |
 | Hadron | Through Kairos. No Hadron image contains Kubernetes. The Kairos standard images built from Hadron bundle k3s or k0s. | [Hadron README](https://github.com/kairos-io/hadron/blob/main/README.md), [Kairos v4.3.0 release](https://github.com/kairos-io/kairos/releases/tag/v4.3.0) |
 | Talos Linux | Built for Kubernetes. Machines are control plane or worker nodes, and Kubernetes ships with the OS. | [Talos README](https://github.com/siderolabs/talos/blob/main/README.md), [Talos support matrix](https://docs.siderolabs.com/talos/v1.14/getting-started/support-matrix) |
+| HeimdallOS | Built for Kubernetes nodes. The OS runs the Kubernetes components from container images that the machine configuration names. | [HeimdallOS documentation](https://heimdallos.github.io/docs/), [Upgrade Kubernetes](https://heimdallos.github.io/docs/how-to/upgrade-kubernetes/) |
 | bootc | Through images (cited in `bootc.yaml` d07). Red Hat documents MicroShift, its Kubernetes distribution, embedded in bootc images. The bootc roadmap also plans native Kubernetes integration. That is a direction, not evidence, and R5 does not rest on it. | [MicroShift with image mode for RHEL](https://docs.redhat.com/en/documentation/red_hat_build_of_microshift/4.22/html/installing_with_image_mode_for_rhel/index), [bootc roadmap](https://github.com/bootc-dev/bootc/blob/main/ROADMAP.md) |
 | Elemental | Rancher provisions RKE2 or K3s on Elemental nodes. The cluster phase creates the cluster from the registered machines. | [Elemental cluster deployment](https://elemental.docs.rancher.com/architecture-clusterdeployment) |
 | Ubuntu Core | MicroK8s, installed as a snap. Canonical documents a strictly confined build, which is the only kind Ubuntu Core can install. | [MicroK8s strict install](https://canonical.com/microk8s/docs/install-strict), [MicroK8s snap](https://snapcraft.io/microk8s) |
@@ -548,6 +549,7 @@ says "source to add" rather than inventing one.
 | Kairos | framework, distribution | full | A toolchain that converts a base into an immutable A/B host, and the released artifacts it produces from Hadron. |
 | Hadron | distribution, base-images | partial | The from-scratch base Kairos is applied to. Not immutable and not upgradeable on its own; profiled so the base and the framework are not one blurred entry. |
 | Talos Linux | distribution | full | The clearest example of the Kubernetes appliance position. |
+| HeimdallOS | distribution | full | A community fork of Talos Linux with its own releases, governance and changes. See "The fifteenth entry: HeimdallOS". |
 | Flatcar Container Linux | distribution | full | The Container Linux lineage, and an A/B `/usr` model distinct from whole-root A/B. |
 | Fedora CoreOS | distribution | full | The OSTree deployment model, with its own update infrastructure. |
 | bootc | mechanism | partial | The bootable-container mechanism, profiled as a mechanism and not as a distribution. |
@@ -563,11 +565,11 @@ says "source to add" rather than inventing one.
 NixOS, Unikraft and the Yocto Project are profiled but appear under Alternative
 paradigms, not in the matrix. See the inclusion criteria above.
 
-Sixteen profiles rather than the nine originally proposed. Fedora CoreOS and
+Seventeen profiles rather than the nine originally proposed. Fedora CoreOS and
 bootc are separated rather than merged, the two general-purpose-host entries
 flagged as a known gap in the first draft were researched and
 added rather than deferred, Hadron was added in the second pass, on
-2026-09-22, for the reasons below, Elemental was added on 2026-10-14 (see "The fourteenth entry: Elemental"), and NixOS, Unikraft and the Yocto Project
+2026-09-22, for the reasons below, Elemental was added on 2026-10-14 (see "The fourteenth entry: Elemental"), HeimdallOS was added on 2026-12-18 (see "The fifteenth entry: HeimdallOS"), and NixOS, Unikraft and the Yocto Project
 are profiled as alternative paradigms.
 
 ### The thirteenth entry: Hadron
@@ -657,6 +659,38 @@ Four controls apply to this profile, on top of section 9:
 
 The maintainer invite for Elemental is produced like any other, and its sending
 is a separate decision.
+
+### The fifteenth entry: HeimdallOS
+
+HeimdallOS entered the matrix on 2026-12-18. It is a fork of Talos Linux, which
+is also an entry, and the fork was eight days old.
+
+**Why it is an entry.** The test is the five criteria, not age or size. A release
+is one installer image that every node runs (R1). The root is a read-only
+squashfs (R2). The previous version stays on disk, ready to boot (R3). One
+machine configuration sets up a node (R4). The OS runs Kubernetes (R5). It has
+published releases of its own, so it is more than public work with nothing
+released. All of them are prereleases, and the profile says so.
+
+**Why it is not folded into Talos.** It has its own images, signing identity,
+governance and release policy, and it changes behaviour: it removes the
+hypervisor and adds a node API, a discovery service and a shutdown limit.
+
+**How inherited and own work are kept apart.** Each dimension note has three
+labels: "Inherited from Talos", "Specific to HeimdallOS" and "Roadmap, not
+shipped". A roadmap item never sets a value. The comparison is the git diff
+between the fork point and the observed release.
+
+**What is not counted.** The repository holds the full Talos history. The
+profile counts no commit, contributor, release or date from before the fork
+point, commit `60990b12d8c5` of 2026-12-10. `git merge-base` with
+`siderolabs/talos` finds that commit, and the project's own records name it.
+
+**Fairness.** The people who started this survey work on Kairos, and HeimdallOS
+competes with it. Statements by HeimdallOS about Talos are recorded as the
+project's motivation and not as facts about Talos. The pull request that added
+the entry lists, for each matrix column, the HeimdallOS value next to the Kairos
+value, and a second pass checked the claims against the sources.
 
 ### The two entries added after the first draft
 

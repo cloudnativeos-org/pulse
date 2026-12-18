@@ -108,6 +108,15 @@ microos:
       quote: openSUSE MicroOS inherits the openSUSE Tumbleweed and SUSE Linux Enterprise knowledge
   check: the source page returned 403 to the last fact-check; reread by hand.
 
+heimdallos:
+  value: own-base-only
+  evidence: INFERRED
+  inferred_from: Each release is a Talos release plus the project's own patches, with the kernel and packages from upstream. No path to another base is documented.
+  sources:
+    - url: https://heimdallos.github.io/blog/heimdall-2-release/
+      type: announcement
+      quote: Every HeimdallOS release is a Talos release plus a small series of our patches on top.
+
 talos:
   value: own-base-only
   evidence: INFERRED
