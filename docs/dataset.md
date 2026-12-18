@@ -26,17 +26,18 @@ with the effect of leaving them out.
 |---|---|
 | Methodology and taxonomy | Complete |
 | Profile schema and validator | Complete |
-| Project profiles | Complete, all sixteen. The first thirteen were fact-checked a second time on 2026-09-22 |
+| Project profiles | Complete, all seventeen. The first thirteen were fact-checked a second time on 2026-09-22 |
 | Follow-up research backlog | Complete |
 | Normalized comparison | Complete, inside the article draft |
 | Maintainer review plan | Complete |
 | FR-13 rollback-scope deep dives | Complete, all six: [bootc](../research/deep-dives/fr-13-rollback-scope-bootc.md), [Bottlerocket](../research/deep-dives/fr-13-rollback-scope-bottlerocket.md), [Fedora CoreOS](../research/deep-dives/fr-13-rollback-scope-fedora-coreos.md), [Flatcar](../research/deep-dives/fr-13-rollback-scope-flatcar.md), [Kairos](../research/deep-dives/fr-13-rollback-scope-kairos.md), [NixOS](../research/deep-dives/fr-13-rollback-scope-nixos.md) |
 
-All sixteen profiles pass `validate_profiles.py` with zero errors. Research was
+All seventeen profiles pass `validate_profiles.py` with zero errors. Research was
 conducted against primary sources on 2026-09-15 and re-verified source by source
 on 2026-09-22, with every dimension carrying an evidence label and, where the
 label is `DOCUMENTED`, at least one source URL. Every change the second pass made
-is in the profile's `corrections` list, dated and sourced.
+is in the profile's `corrections` list, dated and sourced. Profiles added later
+carry their own collection date; HeimdallOS was collected on 2026-12-18.
 
 ## Profiles
 
@@ -45,6 +46,7 @@ is in the profile's `corrections` list, dated and sourced.
 | Kairos | framework, distribution | full | [`data/projects/kairos.yaml`](../data/projects/kairos.yaml) |
 | Hadron | distribution, base-images | partial | [`data/projects/hadron.yaml`](../data/projects/hadron.yaml) |
 | Talos Linux | distribution | full | [`data/projects/talos.yaml`](../data/projects/talos.yaml) |
+| HeimdallOS | distribution | full | [`data/projects/heimdallos.yaml`](../data/projects/heimdallos.yaml) |
 | Flatcar Container Linux | distribution | full | [`data/projects/flatcar.yaml`](../data/projects/flatcar.yaml) |
 | Fedora CoreOS | distribution | full | [`data/projects/fedora-coreos.yaml`](../data/projects/fedora-coreos.yaml) |
 | bootc | mechanism | partial | [`data/projects/bootc.yaml`](../data/projects/bootc.yaml) |
@@ -65,7 +67,7 @@ Alternative paradigms, not in the matrix. Amutable has public work but nothing r
 under Worth mentioning and has no profile. Conventional mutable distributions are
 out of scope.
 
-Sixteen profiles, not nine. Fedora CoreOS and bootc are separated because a
+Seventeen profiles, not nine. Fedora CoreOS and bootc are separated because a
 distribution and a mechanism are not peers, and Hadron and Kairos are separated
 for the same reason: Hadron is the base, Kairos is the framework applied to it,
 and Hadron on its own is neither immutable nor upgradeable. NixOS, Unikraft and

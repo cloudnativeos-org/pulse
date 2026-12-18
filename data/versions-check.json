@@ -62,6 +62,13 @@
     "newer": true,
     "observed": "v0.5.3"
   },
+  "heimdallos": {
+    "checked_at": "2026-12-18T16:55Z",
+    "latest": "v1.15.0-heimdall.3",
+    "method": "GitHub newest release of HeimdallOS/heimdall, prereleases included, edge builds left out",
+    "newer": false,
+    "observed": "v1.15.0-heimdall.3"
+  },
   "kairos": {
     "checked_at": "2026-10-19T11:36Z",
     "latest": "v4.3.0",
