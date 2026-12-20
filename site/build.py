@@ -37,7 +37,7 @@ DIMS = [
 DIM_NAME = dict(DIMS)
 
 # Entries in the comparison matrix, and entries shown in the context box instead.
-CORE = ["azure-container-linux", "bootc", "bottlerocket", "cos", "eve-os", "fedora-coreos", "flatcar", "elemental", "kairos", "talos", "ubuntu-core"]
+CORE = ["azure-container-linux", "bootc", "bottlerocket", "cos", "eve-os", "fedora-coreos", "flatcar", "elemental", "heimdallos", "kairos", "talos", "ubuntu-core"]
 EXCLUDED_SHEETS = ["microos"]         # profiled, left the matrix; the data sheet stays so links and evidence still resolve
 CONTEXT = ["nixos", "unikraft", "yocto"]
 PROFILES = {}
@@ -288,7 +288,7 @@ UPDATE_SCOPE = {"whole-os-image": "Whole OS image", "os-tree-etc-merged": "OS tr
 # Profile values that name a vocabulary value in other words. Elemental replaces its whole root image: the same unit as a whole OS image.
 SCOPE_ALIAS = {"whole-root": "whole-os-image"}
 # The short marker a cell shows when the profile has a scope_note. The full note is in the entry's data sheet.
-SCOPE_NOTE_TAG = {"kairos": "See note: persistent paths", "flatcar": "See note: kernel", "talos": "See note: bootloader",
+SCOPE_NOTE_TAG = {"kairos": "See note: persistent paths", "flatcar": "See note: kernel", "talos": "See note: bootloader", "heimdallos": "See note: bootloader",
                   "bootc": "See note: /etc and /var", "azure-container-linux": "See note: AKS"}
 MECH = {"ab-partition-switch": "A/B partition switch", "ostree-deployment": "OSTree deployment",
         "bootc-container-deployment": "OCI image deployment", "generation-switch": "Generation switch",
@@ -1994,7 +1994,7 @@ def fix_callout():
             '</ol></div></aside>' % (forms, forms, forms))
 
 
-WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen".split()
 
 
 def word(n, cap=False):

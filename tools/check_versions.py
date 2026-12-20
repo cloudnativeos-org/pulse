@@ -43,6 +43,21 @@ def gh_latest(repo):
     return tag, "GitHub latest non-prerelease release of %s" % repo
 
 
+def gh_newest(repo, skip):
+    """Newest published release, prereleases included, for a project with no stable release yet.
+
+    Tags that contain `skip` are left out, so a weekly build channel does not count as a release.
+    """
+    path = "repos/%s/releases?per_page=100" % repo
+    try:
+        txt = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=True, timeout=60).stdout
+    except Exception:
+        txt = fetch("https://api.github.com/" + path)
+    rels = [r for r in json.loads(txt) if not r["draft"] and skip not in r["tag_name"]]
+    return (max(rels, key=lambda r: r["published_at"])["tag_name"],
+            "GitHub newest release of %s, prereleases included, %s builds left out" % (repo, skip.strip("-.")))
+
+
 def flatcar():
     txt = fetch("https://stable.release.flatcar-linux.net/amd64-usr/current/version.txt")
     return re.search(r"FLATCAR_VERSION=(\S+)", txt).group(1), "stable channel version.txt"
@@ -63,6 +78,7 @@ def microos():
 
 CHECKS = {
     "talos": lambda: gh_latest("siderolabs/talos"),
+    "heimdallos": lambda: gh_newest("HeimdallOS/heimdall", "-edge."),
     "bottlerocket": lambda: gh_latest("bottlerocket-os/bottlerocket"),
     "kairos": lambda: gh_latest("kairos-io/kairos"),
     "hadron": lambda: gh_latest("kairos-io/hadron"),
@@ -80,9 +96,10 @@ def comparable(observed, latest):
     """True when the observed string already names the latest version.
 
     Compares the version numbers only, so tag styles like v0.21.0 and
-    RELEASE-0.21.0 match.
+    RELEASE-0.21.0 match. A numbered prerelease suffix such as -heimdall.3 is part
+    of the version.
     """
-    num = re.compile(r"\d+(?:\.\d+)+|\d{8}")
+    num = re.compile(r"\d+(?:\.\d+)+(?:-[a-z]+\.\d+)?|\d{8}")
     lv = num.findall(latest)
     if not lv:
         return latest.lower().lstrip("v") in observed.lower()

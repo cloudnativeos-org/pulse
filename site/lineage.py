@@ -36,8 +36,11 @@ LANES = [
         ["c3os", "kairos"],
         ["hadron"],
     ]),
-    ("Independent starts", [
+    ("Talos line", [
         ["dianemo", "talos"],
+        ["heimdallos"],
+    ]),
+    ("Independent starts", [
         ["eve-os"],
         ["bottlerocket"],
         ["ubuntu-core"],
@@ -55,7 +58,7 @@ SHORT = {"org-cncf": "CNCF", "org-kinvolk": "Kinvolk", "org-red-hat": "Red Hat",
          "org-talos-systems": "Talos Systems", "org-lf-edge": "LF Edge", "org-google": "Google", "org-aws": "AWS",
          "org-canonical": "Canonical", "org-coreos-inc": "CoreOS Inc.", "org-fedora-project": "Fedora", "org-zededa": "ZEDEDA",
          "org-opensuse-project": "openSUSE", "org-ettore-di-giacinto": "Ettore Di Giacinto", "org-andrew-rynhard": "Andrew Rynhard",
-         "org-yardi": "Yardi", "org-lf-projects": "LF Projects"}
+         "org-yardi": "Yardi", "org-heimdallos-project": "HeimdallOS project", "org-lf-projects": "LF Projects"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 

@@ -64,6 +64,7 @@
 /data/projects/eve-os.yaml           @mauromorales
 /data/projects/fedora-coreos.yaml    @mauromorales
 /data/projects/flatcar.yaml          @mauromorales
+/data/projects/heimdallos.yaml       @mauromorales
 /data/projects/microos.yaml          @mauromorales
 /data/projects/nixos.yaml            @mauromorales
 /data/projects/talos.yaml            @mauromorales

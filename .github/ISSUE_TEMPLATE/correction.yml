@@ -20,6 +20,7 @@ body:
         - Flatcar Container Linux
         - Google Container-Optimized OS
         - Hadron Linux
+        - HeimdallOS
         - Kairos
         - NixOS
         - openSUSE MicroOS
